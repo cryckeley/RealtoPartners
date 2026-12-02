@@ -4,10 +4,12 @@
 # or by hand from the Actions tab ("Run workflow").
 #
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
-#   FTP_SERVER      FTP host from cPanel > FTP Accounts > Configure FTP Client
+#   FTP_SERVER      the GoDaddy server's hostname, not its IP address: the FTPS certificate is
+#                   issued to the hostname, so an IP address fails the certificate check
 #   FTP_USERNAME    the FTP account's full username, e.g. deploy@realtopartners.com
 #   FTP_PASSWORD    that account's password
 #   FTP_SERVER_DIR  optional: folder on the server, relative to where the FTP account starts.
+#   (FTP_SERVER, FTP_USERNAME and FTP_SERVER_DIR also work as repository Variables. FTP_PASSWORD must be a Secret.)
 #                   Leave it unset if the account opens straight into public_html;
 #                   set it to "public_html/" if the account opens in the hosting home folder.
 #
@@ -41,16 +43,32 @@ jobs:
       - name: Check the site before uploading
         run: python3 .github/scripts/check_realto_site.py
 
+      - name: Check the FTP settings are filled in
+        env:
+          HAS_SERVER: ${{ secrets.FTP_SERVER != '' || vars.FTP_SERVER != '' }}
+          HAS_USER: ${{ secrets.FTP_USERNAME != '' || vars.FTP_USERNAME != '' }}
+          HAS_PASS: ${{ secrets.FTP_PASSWORD != '' }}
+        run: |
+          missing=""
+          [ "$HAS_SERVER" = "true" ] || missing="$missing FTP_SERVER"
+          [ "$HAS_USER" = "true" ] || missing="$missing FTP_USERNAME"
+          [ "$HAS_PASS" = "true" ] || missing="$missing FTP_PASSWORD(must be a Secret)"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing in Settings > Secrets and variables > Actions:$missing"
+            exit 1
+          fi
+          echo "FTP settings found."
+
       - name: Upload changed files to GoDaddy (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ secrets.FTP_SERVER || vars.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME || vars.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./realto-partners/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**

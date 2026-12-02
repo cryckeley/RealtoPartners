@@ -154,10 +154,9 @@ When you edit content, update the date in both places (search for `2026-10-20`).
   The deploy keeps a small state file (`.ftp-deploy-sync-state.json`) in `public_html`; `.htaccess`
   blocks it from the web like every other hidden file.
 - **Deploy setup (once):** in GitHub, Settings > Secrets and variables > Actions, add `FTP_SERVER`
-  (the host from cPanel > FTP Accounts > Configure FTP Client), `FTP_USERNAME` (the full FTP username)
+  (the GoDaddy server's hostname, not its IP address, since the FTPS certificate is issued to the hostname), `FTP_USERNAME` (the full FTP username)
   and `FTP_PASSWORD`. Add `FTP_SERVER_DIR` = `public_html/` only if that FTP account opens in the hosting
-  home folder instead of `public_html`. If the first run fails on a certificate error, use the server
-  hostname cPanel shows for FTPS as `FTP_SERVER`.
+  home folder instead of `public_html`.
 - **Who can change the site:** anyone with write access to this GitHub repository. Changes made with
   Claude Code follow `CLAUDE.md` in this folder: work on a branch, open a pull request, and the merge
   deploys it. To require an approval before every deploy, add yourself as a required reviewer on the
