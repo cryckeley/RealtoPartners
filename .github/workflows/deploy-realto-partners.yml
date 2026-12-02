@@ -1,6 +1,6 @@
 # Deploys the ReAlto Partners website (realto-partners/) to GoDaddy over FTPS.
 #
-# Runs when a change to realto-partners/ lands on master (for example when a pull request is merged),
+# Runs when a change to realto-partners/ lands on main (for example when a pull request is merged),
 # or by hand from the Actions tab ("Run workflow").
 #
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
@@ -18,7 +18,7 @@ name: Deploy ReAlto Partners site
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - "realto-partners/**"
       - ".github/workflows/deploy-realto-partners.yml"
@@ -57,6 +57,7 @@ jobs:
             **/.DS_Store
             README.md
             CLAUDE.md
+            **/CLAUDE.md
             preview/**
 
       - name: Confirm the live site responds

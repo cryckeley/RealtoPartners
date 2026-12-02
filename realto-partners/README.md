@@ -146,7 +146,7 @@ When you edit content, update the date in both places (search for `2026-10-20`).
 - **Live at** https://realtopartners.com on GoDaddy cPanel shared hosting (server IP 107.180.115.215,
   temporary address e2f.e7c.mytemp.website). Files live in `public_html`.
 - **Deploys are automatic** (`.github/workflows/deploy-realto-partners.yml`): when a change to
-  `realto-partners/` is merged into `master`, GitHub Actions runs `.github/scripts/check_realto_site.py`
+  `realto-partners/` is merged into `main`, GitHub Actions runs `.github/scripts/check_realto_site.py`
   (missing files, broken local links and images, one `<h1>` per page) and, if it passes, uploads only the
   changed files to `public_html` over FTPS using a cPanel FTP account limited to the website folder.
   It can also be run by hand from the Actions tab. Do not upload by hand any more: the next deploy would
@@ -197,8 +197,8 @@ When you edit content, update the date in both places (search for `2026-10-20`).
 6. **Allison's notes** on her page are still outstanding.
 7. **Analytics**: none installed. If wanted (GA4, Plausible), the CSP must allow that provider's script and
    connect hosts.
-8. **Merge**: the work is on branch `claude/rialto-partners-redesign-bcbfzt` (draft PR #1). Merging it puts
-   the site and the deploy workflow on `master` and runs the first automatic deploy.
+8. **First deploy**: once the FTP secrets are added, run "Deploy ReAlto Partners site" from the Actions tab
+   (or merge any change into `main`) and check that it finishes green.
 
 ## Fonts and colors
 

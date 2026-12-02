@@ -1,14 +1,15 @@
 # ReAlto Partners website: how to make changes
 
-This folder is the live website at https://realtopartners.com. It is plain HTML, CSS and a little
-JavaScript, with no build step. What is in this folder on `master` is what is on the server.
+The `realto-partners/` folder is the live website at https://realtopartners.com. It is plain HTML, CSS
+and a little JavaScript, with no build step. What is in that folder on `main` is what is on the server.
+All paths below are inside `realto-partners/` unless they start with `.github/`.
 
 ## How changes go live
 
-1. Work on a new branch, never directly on `master`.
+1. Work on a new branch, never directly on `main`.
 2. Make the change, then run the site check from the repository root:
    `python3 .github/scripts/check_realto_site.py`
-3. Commit, push the branch and open a pull request into `master`. Describe the change in plain words.
+3. Commit, push the branch and open a pull request into `main`. Describe the change in plain words.
 4. When the pull request is merged, GitHub Actions ("Deploy ReAlto Partners site") checks the site
    and uploads the changed files to GoDaddy within a couple of minutes. If the check fails, nothing
    is uploaded and the live site stays as it was.
@@ -47,4 +48,4 @@ GitHub Secrets.
 - Write "ReAlto" with a capital A. Keep the writing warm, plain and human.
 - Website forms send to danielgomer1@gmail.com through FormSubmit (`formEndpoint` in `assets/js/main.js`).
 
-More detail (photo sources, hosting, DNS and email records, open items) is in `README.md`.
+More detail (photo sources, hosting, DNS and email records, open items) is in `realto-partners/README.md`.
